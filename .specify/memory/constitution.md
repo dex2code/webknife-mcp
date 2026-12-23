@@ -1,26 +1,3 @@
-<!--
-SYNC IMPACT REPORT — временный материал для ревью амандмента;
-удалить перед коммитом файла конституции.
-
-- Version change: (каркас: плейсхолдеры, версия не задавалась) → 1.0.0
-- Причина bump: первичная ратификация — конституция заполнена впервые
-  из шаблона-каркаса; принят полный набор принципов.
-- Изменённые принципы (старое → новое):
-  - (нет) → I. MCP-First (NON-NEGOTIABLE)
-  - (нет) → II. Interface as Contract
-  - (нет) → III. Test-First (NON-NEGOTIABLE)
-  - (нет) → IV. Simplicity (KISS / YAGNI)
-  - (нет) → V. Security (NON-NEGOTIABLE)
-- Добавленные разделы:
-  - Technology Stack & Tooling (пункт «Стек» из ввода пользователя)
-  - Development Workflow & Quality Gates
-  - Governance (заполнен; [GUIDANCE_FILE] → AGENTS.md)
-- Удалённые разделы: нет.
-- Follow-up TODO:
-  - TODO(TYPE_CHECKER): инструмент проверки типов не указан (mypy / pyright /
-    basedpyright) — зафиксировать в pyproject.toml при бутстрапе проекта.
--->
-
 # Webknife MCP Constitution
 
 ## Core Principles
