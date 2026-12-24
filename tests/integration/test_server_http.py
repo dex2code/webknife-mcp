@@ -186,6 +186,8 @@ class TestMcpHandshake:
         # Сквозная проверка по контракту contracts/mcp-endpoint.md
         # («Верификация») и quickstart, шаг 5: tools/list содержит
         # референс-инструмент (CLI → config → secrets → сборка → HTTP).
+        # 002-now-tool (T021): tools/list содержит также `now` — сквозная
+        # проверка регистрации по HTTP-пути (US1-1).
         async def _list_tool_names() -> list[str]:
             async with Client(f"{server.url}/mcp", auth=server.token) as client:
                 tools = await client.list_tools()
@@ -193,3 +195,4 @@ class TestMcpHandshake:
 
         names = asyncio.run(_list_tool_names())
         assert "reference" in names
+        assert "now" in names

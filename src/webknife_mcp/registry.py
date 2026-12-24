@@ -24,7 +24,7 @@ from typing import Protocol
 
 from fastmcp import FastMCP
 
-from webknife_mcp.tools import reference
+from webknife_mcp.tools import now, reference
 
 
 class ToolModule(Protocol):
@@ -40,6 +40,7 @@ class ToolModule(Protocol):
 #: Добавление инструмента: импорт модуля + одна строка сюда (SC-002).
 TOOL_MODULES: tuple[ToolModule, ...] = (
     reference,  # Референс-заглушка (FR-004) — образец добавления инструмента.
+    now,  # Tool `now`: текущие дата и время сервера (002-now-tool, FR-001).
 )
 
 

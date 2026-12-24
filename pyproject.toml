@@ -12,6 +12,7 @@ dependencies = [
     # Прямая зависимость: типы Request/Response для @mcp.custom_route (GET /health);
     # fastmcp их не реэкспортирует (принцип R5 — не полагаться на транзитивные)
     "starlette",
+    "tzdata>=2026.6",
 ]
 
 [project.scripts]
