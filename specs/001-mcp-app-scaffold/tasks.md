@@ -34,34 +34,34 @@ src-layout (решение структуры — plan.md): `src/webknife_mcp/` 
 **Purpose**: инициализация uv-проекта и каталогов; воспроизводимое окружение
 (FR-001, SC-001)
 
-- [ ] T001 Создать `pyproject.toml`: uv-проект `webknife-mcp`,
+- [X] T001 Создать `pyproject.toml`: uv-проект `webknife-mcp`,
   `requires-python = ">=3.14"`; зависимости `fastmcp==4.2.11` (R1) и
   `pydantic-settings` (R5); dev-группа `pytest`, `ruff`, `mypy` (R2; mypy —
   закрытие TODO(TYPE_CHECKER)); `[project.scripts]`
   `webknife-mcp = "webknife_mcp.__main__:main"`; секции `[tool.ruff]`,
   `[tool.mypy]`, `[tool.pytest.ini_options]` — по plan.md (Technical Context,
   Project Structure)
-- [ ] T002 [P] Создать `.python-version` со значением `3.14` (R3;
+- [X] T002 [P] Создать `.python-version` со значением `3.14` (R3;
   управляемый uv Python)
-- [ ] T003 [P] Создать каталог-скелет: `src/webknife_mcp/__init__.py`,
+- [X] T003 [P] Создать каталог-скелет: `src/webknife_mcp/__init__.py`,
   `src/webknife_mcp/tools/__init__.py`, `tests/unit/`,
   `tests/integration/`, `tests/contract/`, `tests/conftest.py` (пустой) —
   по plan.md (Project Structure)
-- [ ] T004 [P] Создать `.env.example` (коммитится): только ключи +
+- [X] T004 [P] Создать `.env.example` (коммитится): только ключи +
   плейсхолдеры, без реальных значений — `WEBKNIFE_MCP_AUTH_TOKEN=change-me`
   и комментарий про `openssl rand -hex 32` (контракт
   `contracts/secrets-env.md`, раздел «Файлы»; FR-006)
-- [ ] T005 [P] Создать `config.toml` (коммитится, только не-секретные
+- [X] T005 [P] Создать `config.toml` (коммитится, только не-секретные
   значения): `[server]` с `host = "127.0.0.1"`, `port = 8000` (контракт
   `contracts/config-toml.md`, раздел «Схема»; FR-005)
-- [ ] T006 Выполнить `uv sync`: создан `.venv`, сгенерирован `uv.lock`
+- [X] T006 Выполнить `uv sync`: создан `.venv`, сгенерирован `uv.lock`
   (коммитится — единственный источник истины по версиям), Python 3.14
   подхвачен uv автоматически, exit 0, без ручных правок (FR-001, SC-001;
   quickstart, шаг 1)
-- [ ] T007 [P] Создать смоук-тест `tests/unit/test_imports.py`:
+- [X] T007 [P] Создать смоук-тест `tests/unit/test_imports.py`:
   `import webknife_mcp` успешен после установки пакета (проверка
   editable-установки и src-layout)
-- [ ] T008 Базовый прогон гейтов: `uv run ruff check .`,
+- [X] T008 Базовый прогон гейтов: `uv run ruff check .`,
   `uv run mypy src tests`, `uv run pytest` — все exit 0 на скелете (FR-009;
   конституция III)
 
@@ -79,43 +79,43 @@ src-layout (решение структуры — plan.md): `src/webknife_mcp/` 
 **⚠️ CRITICAL**: ни одна пользовательская история не начинается раньше
 завершения фазы
 
-- [ ] T009 [P] [RED] Юнит-тесты AppConfig — `tests/unit/test_config.py`:
+- [X] T009 [P] [RED] Юнит-тесты AppConfig — `tests/unit/test_config.py`:
   дефолты (`host = "127.0.0.1"`, `port = 8000`); файл отсутствует → ошибка
   с именем файла; неверный тип → имя ключа + ожидаемый тип; `port` вне
   1–65535 → имя ключа + диапазон; неизвестный ключ/секция → отклонён с
   именем ключа. Ограничения: `data-model.md §1` `AppConfig.server.host`,
   `AppConfig.server.port`; контракт `contracts/config-toml.md`
-- [ ] T010 [P] [RED] Юнит-тесты Secrets — `tests/unit/test_secrets.py`:
+- [X] T010 [P] [RED] Юнит-тесты Secrets — `tests/unit/test_secrets.py`:
   `WEBKNIFE_MCP_AUTH_TOKEN` отсутствует → ошибка, называющая переменную;
   пустое значение → ошибка; значение = плейсхолдер `change-me` → ошибка;
   валидное значение → ок; в сообщении об ошибке только имя переменной, не
   значение токена. Ограничения: `data-model.md §2`
   `Secrets.WEBKNIFE_MCP_AUTH_TOKEN`; контракт `contracts/secrets-env.md`
-- [ ] T011 [P] [RED] Юнит-тесты ToolRegistry — `tests/unit/test_registry.py`:
+- [X] T011 [P] [RED] Юнит-тесты ToolRegistry — `tests/unit/test_registry.py`:
   `register_all(mcp)` регистрирует инструменты с уникальными именами;
   дубликат имени → `ToolNameConflictError` с именами конфликтующих
   инструментов, до регистрации (FR-010); порядок детерминирован.
   Ограничения: `data-model.md §4` `ToolRegistry`, §3 `Tool.name`
-- [ ] T012 [P] [GREEN] Реализовать AppConfig + загрузчик в
+- [X] T012 [P] [GREEN] Реализовать AppConfig + загрузчик в
   `src/webknife_mcp/config.py`: `tomllib` + Pydantic-модель
   `extra="forbid"`; поля — `AppConfig.server.host` (str, непустой, дефолт
   `"127.0.0.1"`) и `AppConfig.server.port` (int, 1–65535, дефолт 8000) по
   `data-model.md §1`; ошибки — по таблице контракта
   `contracts/config-toml.md` (файл отсутствует → имя файла + расположение;
   невалидное значение → имя ключа + тип/диапазон)
-- [ ] T013 [P] [GREEN] Реализовать Secrets в `src/webknife_mcp/secrets.py`:
+- [X] T013 [P] [GREEN] Реализовать Secrets в `src/webknife_mcp/secrets.py`:
   `pydantic-settings` `BaseSettings` с `env_file=".env"`,
   `env_prefix="WEBKNIFE_MCP_"` (R5); `Secrets.WEBKNIFE_MCP_AUTH_TOKEN`
   (`data-model.md §2`) — обязательное поле БЕЗ дефолта, валидатор «непусто и
   ≠ плейсхолдеру `change-me`»; токен никогда не логируется и не включается в
   сообщения об ошибках (`contracts/secrets-env.md`, «Запреты»)
-- [ ] T014 [P] [GREEN] Реализовать ToolRegistry + `ToolNameConflictError` в
+- [X] T014 [P] [GREEN] Реализовать ToolRegistry + `ToolNameConflictError` в
   `src/webknife_mcp/registry.py`: упорядоченный (детерминированный) список
   модулей инструментов; `register_all(mcp)` проверяет уникальность
   `Tool.name` (`data-model.md §3–4`) ДО регистрации; при конфликте —
   сообщение с именами конфликтующих инструментов (FR-010; контракт
   `contracts/tool-module.md`, «Имена и конфликты»)
-- [ ] T015 Гейты после фазы: `uv run ruff check .`, `uv run mypy src tests`,
+- [X] T015 Гейты после фазы: `uv run ruff check .`, `uv run mypy src tests`,
   `uv run pytest` (src/, tests/) — все exit 0 (конституция III)
 
 **Checkpoint**: фундамент готов — историями можно заниматься параллельно
@@ -135,7 +135,7 @@ src-layout (решение структуры — plan.md): `src/webknife_mcp/` 
 
 ### Tests for User Story 1 ⚠️ (сначала падают, затем реализация)
 
-- [ ] T016 [P] [US1] [RED] Интеграционные тесты HTTP-/end-поверхности —
+- [X] T016 [P] [US1] [RED] Интеграционные тесты HTTP-/end-поверхности —
   `tests/integration/test_server_http.py`: сервер слушает host:port из
   `config.toml` (US1-2); `GET /health` → 200 + JSON
   `{"status": "healthy", "service": "webknife-mcp"}` (R9); `POST /mcp` без
@@ -143,7 +143,7 @@ src-layout (решение структуры — plan.md): `src/webknife_mcp/` 
   (R8); успешный MCP-handshake через `fastmcp.Client` с Bearer-токеном
   (`tools/list`). Ограничения: `data-model.md §5` `Server`; контракт
   `contracts/mcp-endpoint.md`
-- [ ] T017 [P] [US1] [RED] Тесты ошибок запуска CLI —
+- [X] T017 [P] [US1] [RED] Тесты ошибок запуска CLI —
   `tests/integration/test_cli_errors.py`: для каждой строки таблицы
   `contracts/cli-entrypoints.md` («Ошибки запуска») — `config.toml`
   отсутствует; невалидный/неизвестный ключ; токен отсутствует/пуст/плейсхолдер;
@@ -153,7 +153,7 @@ src-layout (решение структуры — plan.md): `src/webknife_mcp/` 
 
 ### Implementation for User Story 1
 
-- [ ] T018 [US1] [GREEN] Реализовать фабрику сервера в
+- [X] T018 [US1] [GREEN] Реализовать фабрику сервера в
   `src/webknife_mcp/server.py`: `FastMCP(name="webknife-mcp",
   auth=StaticTokenVerifier(tokens={...}))` из `Secrets` (R7;
   `fastmcp.server.auth.providers.jwt`); `host_origin_protection=True` +
@@ -163,7 +163,7 @@ src-layout (решение структуры — plan.md): `src/webknife_mcp/` 
   `ToolRegistry.register_all(mcp)` (`data-model.md §4–5`); тонкий транспортный
   адаптер, без специфичной логики инструментов (конституция IV; контракт
   `contracts/mcp-endpoint.md`) — зависит от T016
-- [ ] T019 [US1] [GREEN] Реализовать точку входа в
+- [X] T019 [US1] [GREEN] Реализовать точку входа в
   `src/webknife_mcp/__main__.py`: `main()` — загрузка config → secrets →
   сборка сервера → `mcp.run(transport="http", host=..., port=...,
   host_origin_protection=..., allowed_hosts=...)` (последовательность старта —
@@ -171,7 +171,7 @@ src-layout (решение структуры — plan.md): `src/webknife_mcp/` 
   exit-код ≠ 0, без частичного запуска (FR-007; контракт
   `contracts/cli-entrypoints.md`); эквивалентный запуск
   `uv run python -m webknife_mcp` — зависит от T018
-- [ ] T020 [US1] Ручная верификация quickstart, шаги 1–5 (`specs/001-
+- [X] T020 [US1] Ручная верификация quickstart, шаги 1–5 (`specs/001-
   mcp-app-scaffold/quickstart.md`): `uv sync`; `cp .env.example .env` +
   случайный токен; `uv run webknife-mcp` (и `uv run python -m webknife_mcp`);
   `curl -i http://127.0.0.1:8000/health` → 200; `POST /mcp` без токена → 401,
@@ -197,20 +197,20 @@ src-layout (решение структуры — plan.md): `src/webknife_mcp/` 
 
 ### Tests for User Story 2 ⚠️ (сначала падают, затем реализация)
 
-- [ ] T021 [P] [US2] [RED] Контрактные тесты инструмента —
+- [X] T021 [P] [US2] [RED] Контрактные тесты инструмента —
   `tests/contract/test_tool_schema.py`: референс-инструмент виден в
   `tools/list` с валидной JSON Schema (`Tool.input_schema` — Pydantic-модель)
   и непустым LLM-читаемым `Tool.description` (`data-model.md §3`;
   конституция II); фикстур-инструмент, бросающий исключение, → результат
   `tools/call` с `isError: true`, исключение клиенту не утекает (R10;
   контракт `contracts/tool-module.md`, «Ошибки внутри инструмента»)
-- [ ] T022 [P] [US2] [RED] Структурный тест импортов —
+- [X] T022 [P] [US2] [RED] Структурный тест импортов —
   `tests/unit/test_tool_isolation.py`: ни один модуль `src/webknife_mcp/tools/`
   не импортирует другие модули `tools/` (`Tool.module` — самодостаточен,
   `data-model.md §3`; AST-анализ); `src/webknife_mcp/server.py` не содержит
   имён/логики конкретных инструментов (контракт `contracts/tool-module.md`,
   «Инварианты изоляции»)
-- [ ] T023 [P] [US2] [RED] Тесты изоляции и конфликтов —
+- [X] T023 [P] [US2] [RED] Тесты изоляции и конфликтов —
   `tests/integration/test_tool_isolation.py`: два инструмента-фикстура в
   реестре — изменение одного не меняет поведение второго (его тесты проходят
   без модификаций, US2-3); два инструмента с одинаковым `Tool.name`
@@ -220,18 +220,18 @@ src-layout (решение структуры — plan.md): `src/webknife_mcp/` 
 
 ### Implementation for User Story 2
 
-- [ ] T024 [US2] [GREEN] Реализовать референс-заглушку в
+- [X] T024 [US2] [GREEN] Реализовать референс-заглушку в
   `src/webknife_mcp/tools/reference.py` (FR-004): `register(mcp: FastMCP) ->
   None` + `@mcp.tool` с Pydantic-схемой аргументов
   (`Tool.input_schema`, `data-model.md §3`) и намеренно написанным
   LLM-описанием (`Tool.description`); без бизнес-логики; копируемый
   минимальный образец (контракт `contracts/tool-module.md`, «Паттерн») —
   зависит от T021
-- [ ] T025 [US2] [GREEN] Добавить `tools/reference` в упорядоченный список
+- [X] T025 [US2] [GREEN] Добавить `tools/reference` в упорядоченный список
   `src/webknife_mcp/registry.py` — ровно одна строка; суммарный бюджет правок
   добавления инструмента ≤ 2 файла (SC-002; контракт
   `contracts/tool-module.md`) — зависит от T024
-- [ ] T026 [US2] Верификация бюджета и сценариев изоляции — quickstart, шаг
+- [X] T026 [US2] Верификация бюджета и сценариев изоляции — quickstart, шаг
   7 (`specs/001-mcp-app-scaffold/quickstart.md`): создать временный
   тест-инструмент (модуль `src/webknife_mcp/tools/<test-tool>.py` + одна
   строка в `registry.py`) → `git diff --stat` показывает ≤ 2 файла,
@@ -262,7 +262,7 @@ src-layout (решение структуры — plan.md): `src/webknife_mcp/` 
 
 ### Tests for User Story 3 ⚠️ (сначала падают, затем реализация)
 
-- [ ] T027 [P] [US3] [RED] Интеграционные тесты секретов на старте —
+- [X] T027 [P] [US3] [RED] Интеграционные тесты секретов на старте —
   `tests/integration/test_secrets_startup.py`: сервер не стартует при
   отсутствии / пустом значении / плейсхолдере `change-me`
   `WEBKNIFE_MCP_AUTH_TOKEN` (`data-model.md §2`
@@ -270,7 +270,7 @@ src-layout (решение структуры — plan.md): `src/webknife_mcp/` 
   дефолта/плейсхолдера невозможна (US3-4, FR-007); секреты читаются только из
   env/`.env`, не из `config.toml` (US3-2, FR-005; контракт
   `contracts/secrets-env.md`)
-- [ ] T028 [P] [US3] [RED] Тесты гигиены секретов —
+- [X] T028 [P] [US3] [RED] Тесты гигиены секретов —
   `tests/unit/test_secrets_hygiene.py` (SC-003): `.env` не отслеживается git
   (`git ls-files` / `git check-ignore`); `.env.example` отслеживается и
   содержит только плейсхолдеры; отслеживаемые файлы (`git ls-files`, включая
@@ -279,12 +279,12 @@ src-layout (решение структуры — plan.md): `src/webknife_mcp/` 
 
 ### Implementation for User Story 3
 
-- [ ] T029 [P] [US3] Документация — `README.md`: раздел «Конфигурация и
+- [X] T029 [P] [US3] Документация — `README.md`: раздел «Конфигурация и
   секреты» — `config.toml` (не-секреты, коммитится) vs `.env` (секреты,
   игнорируется); `cp .env.example .env` + `openssl rand -hex 32`; две команды
   установки/запуска (`uv sync`, `uv run webknife-mcp`) — SC-001, FR-008;
   справочная информация вместо `--help` (`contracts/cli-entrypoints.md`)
-- [ ] T030 [US3] Ручная верификация — quickstart, шаги 2 и 8
+- [X] T030 [US3] Ручная верификация — quickstart, шаги 2 и 8
   (`specs/001-mcp-app-scaffold/quickstart.md`): без `.env` / пустой `.env` /
   токен = `change-me` → ошибка старта с именем переменной; `.env` не виден в
   `git status` (US3-3) — зависит от T027, T028
@@ -298,13 +298,13 @@ src-layout (решение структуры — plan.md): `src/webknife_mcp/` 
 
 **Purpose**: финальное качество и сквозная верификация фичи
 
-- [ ] T031 [P] Чистовой проход: согласованность нейминга (модули, тесты,
+- [X] T031 [P] Чистовой проход: согласованность нейминга (модули, тесты,
   описания инструментов), отсутствие неиспользуемого кода и остатков в
   `src/webknife_mcp/` и `tests/` (конституция IV)
-- [ ] T032 Финальные гейты: `uv run ruff check .`, `uv run mypy src tests`,
+- [X] T032 Финальные гейты: `uv run ruff check .`, `uv run mypy src tests`,
   `uv run pytest` — все exit 0 (FR-009; конституция III: изменение не
   завершено, пока гейт не зелёный)
-- [ ] T033 Полная верификация quickstart (`specs/001-mcp-app-scaffold/
+- [X] T033 Полная верификация quickstart (`specs/001-mcp-app-scaffold/
   quickstart.md`): шаги 1–8 + «Definition of done каркаса» — все FR покрыты
   тестами или проверками
 
@@ -400,3 +400,32 @@ Task: "Тесты изоляции и конфликтов в tests/integration/
 - Коммиты — по явной команде пользователя (AGENTS.md), в задачах не
   планируются
 - Остановка на любом checkpoint допустима для независимой верификации
+
+---
+
+## Phase 7: Convergence
+
+**Purpose**: остаточные разрывы между артефактами фичи и текущим состоянием
+кода по итогам `/speckit.converge` (2026-12-24). Задачи добавляются только в
+конец файла; существующие фазы и задачи не изменяются. Поведение всех FR/SC
+удовлетворяет; находки — тестовое/документационное покрытие (все LOW).
+
+- [X] T034 [RED→GREEN] Добавить автотест edge case «модуль инструмента не
+  загружается»: фикстур-модуль с битым импортом (или модуль, чей `register()`
+  бросает) → сборка сервера/CLI-запуск завершается ошибкой (ненулевой код
+  выхода), порт не занят, «тихий» пропуск регистрации исключён (спека,
+  «Edge Cases»; конституция III: поведение не считается завершённым без
+  теста) (missing)
+- [X] T035 Актуализировать устаревшие комментарии в
+  `tests/integration/test_server_http.py`: докстринг «недопустимым Host →
+  403» → 421 (исправленный контракт `contracts/mcp-endpoint.md`; тест
+  `test_bad_host_returns_421` уже ассертит 421); «На этапе US1 реестр пуст»
+  → в реестре зарегистрирован `reference` (контракт
+  `contracts/mcp-endpoint.md`) (partial)
+- [X] T036 В HTTP-тесте handshake
+  (`tests/integration/test_server_http.py::test_handshake_with_token_lists_tools`)
+  ассертить, что `tools/list` содержит `reference` — сквозная проверка на
+  HTTP-пути (CLI → config → secrets → сборка → `tools/list`) по контракту
+  `contracts/mcp-endpoint.md` («Верификация») и quickstart, шаг 5; сейчас
+  наличие `reference` проверено только in-process
+  (`tests/integration/test_tool_isolation.py`) (partial)

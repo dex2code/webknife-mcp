@@ -1,0 +1,43 @@
+[project]
+name = "webknife-mcp"
+version = "0.1.0"
+description = "Мультитул для агента: MCP-сервер (каркас)"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    # R1: самостоятельный пакет fastmcp (PrefectHQ), версия зафиксирована решением исследования
+    "fastmcp==4.2.11",
+    # R5: загрузка секретов из переменных окружения (.env)
+    "pydantic-settings",
+    # Прямая зависимость: типы Request/Response для @mcp.custom_route (GET /health);
+    # fastmcp их не реэкспортирует (принцип R5 — не полагаться на транзитивные)
+    "starlette",
+]
+
+[project.scripts]
+webknife-mcp = "webknife_mcp.__main__:main"
+
+[dependency-groups]
+dev = [
+    # R2: mypy — type checker (закрытие TODO(TYPE_CHECKER) конституции)
+    "mypy",
+    # Конституция III: тесты только через uv run
+    "pytest",
+    "ruff",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.ruff]
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
